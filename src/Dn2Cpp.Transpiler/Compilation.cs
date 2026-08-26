@@ -5714,7 +5714,9 @@ internal sealed partial class Compilation
     /// (Guid.NewGuid -> CoCreateGuid), and <c>ws2_32.dll</c> (winsock — the
     /// <c>gethostname</c> primitive Dns.GetHostName bottoms out in, behind
     /// Interop.Winsock's WSAStartup init; the Windows counterpart of the POSIX
-    /// PAL's <c>SystemNative_GetHostName</c>). Each string is the exact
+    /// PAL's <c>SystemNative_GetHostName</c>). <c>iphlpapi.dll</c> supplies the
+    /// interface-name-to-index conversion used by named IPv6 scope parsing. Each string
+    /// is the exact
     /// <c>ModuleRef</c> spelling — matched case-sensitively, so <c>BCrypt.dll</c> is
     /// not lowercase — as it appears in the win-x64 assembly that declares the
     /// P/Invoke: CoreLib for <c>kernel32</c>/<c>ntdll</c>/<c>ole32</c>/<c>BCrypt</c>,
@@ -5788,7 +5790,7 @@ internal sealed partial class Compilation
             or "libSystem.Security.Cryptography.Native.OpenSsl"
             or "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation"
             or "kernel32.dll" or "ntdll.dll" or "ole32.dll" or "BCrypt.dll"
-            or "ws2_32.dll" or "advapi32.dll"
+            or "ws2_32.dll" or "advapi32.dll" or "iphlpapi.dll"
             or "System.IO.Compression.Native"
             // The libcurl-backed HTTP transport (runtime/core/intrinsics/dn2cpp_http2_stream.cpp,
             // under DN2CPP_USE_CURL): the DnHttp shim's [DllImport("dn2cpp_http")] direct-links
