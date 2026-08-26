@@ -478,21 +478,22 @@ CMAKE_CACHE="$BUILD_DIR/CMakeCache.txt"
 # Read the selected arm's preset value back at both boundaries: CMake received it
 # and the final Mach-O recorded it.
 if [ "$DN2CPP_OS" = macos ]; then
-    MACOS_DEPLOYMENT_TARGET=15.00
     CACHED_DEPLOYMENT_TARGET="$(sed -n \
         's/^CMAKE_OSX_DEPLOYMENT_TARGET:[A-Z][A-Z]*=//p' "$CMAKE_CACHE")"
-    if [ "$CACHED_DEPLOYMENT_TARGET" != "$MACOS_DEPLOYMENT_TARGET" ]; then
+    if [ "$CACHED_DEPLOYMENT_TARGET" != "$MACOS_DESKTOP_DEPLOYMENT_TARGET" ]; then
         echo "FAIL: CMake cached macOS deployment target" \
             "'${CACHED_DEPLOYMENT_TARGET:-<absent>}', expected" \
-            "$MACOS_DEPLOYMENT_TARGET from the arm64 preset" >&2
+            "$MACOS_DESKTOP_DEPLOYMENT_TARGET from the arm64 preset" >&2
         exit 1
     fi
 
     MACHO_DEPLOYMENT_TARGET="$(vtool -show-build "$DROPIN" 2>/dev/null \
         | awk '/^[[:space:]]*minos / { print $2 }')"
-    if [ "$MACHO_DEPLOYMENT_TARGET" != 15.0 ]; then
+    MACHO_EXPECTED_DEPLOYMENT_TARGET="${MACOS_DESKTOP_DEPLOYMENT_TARGET%0}"
+    if [ "$MACHO_DEPLOYMENT_TARGET" != "$MACHO_EXPECTED_DEPLOYMENT_TARGET" ]; then
         echo "FAIL: $DROPIN records macOS minos" \
-            "'${MACHO_DEPLOYMENT_TARGET:-<absent>}', expected 15.0" \
+            "'${MACHO_DEPLOYMENT_TARGET:-<absent>}', expected" \
+            "$MACHO_EXPECTED_DEPLOYMENT_TARGET" \
             "from the arm64 preset" >&2
         exit 1
     fi
