@@ -191,6 +191,10 @@ for cfg in release debug; do
     [ "$archs" = arm64 ] || die "the unpacked godot_macos_$cfg.arm64 is '$archs', not arm64"
     codesign --verify --strict --verbose=2 "$bin" \
         || die "the unpacked godot_macos_$cfg.arm64 has an invalid code signature"
+    exported="$RT/exported-$cfg"
+    cp "$bin" "$exported"
+    codesign --verify --strict --verbose=2 "$exported" \
+        || die "the renamed godot_macos_$cfg.arm64 signature is bound to its template bundle"
 done
 rm -rf "$RT"
 
